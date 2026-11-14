@@ -3,6 +3,7 @@ import { createClient } from "@supabase/supabase-js";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { canAccessShapePhoneZap } from "@/lib/shapephonezap-access";
 import { canAccessCallTracker } from "@/lib/call-tracker-access";
+import { canAccessReportingHub } from "@/lib/reporting-hub-access";
 import { canAccessQRDashboard } from "@/lib/qrdashboard-access";
 import { canAccessVerificationBot } from "@/lib/verificationbot-access";
 import { canAccessInvestorHubOps } from "@/lib/investor-hub-access";
@@ -272,7 +273,7 @@ export async function GET(request: NextRequest) {
   if (appId === "call-tracker") {
     if (!canAccessCallTracker(userEmail)) {
       return new NextResponse(
-        "Call Tracker is limited to authorized admins.",
+        "Call Tracker is limited to authorized reporting admins.",
         { status: 403 }
       );
     }
@@ -281,6 +282,24 @@ export async function GET(request: NextRequest) {
     );
     target.searchParams.set("sso_at", session.access_token);
     target.searchParams.set("next", "/call-tracker/");
+    return NextResponse.redirect(target.toString());
+  }
+
+  if (appId === "email-campaign-tracker") {
+    if (!canAccessReportingHub(userEmail)) {
+      return new NextResponse(
+        "Email Campaign Tracker is limited to authorized reporting admins.",
+        { status: 403 }
+      );
+    }
+    const base =
+      process.env.EMAIL_CAMPAIGN_REPORT_URL?.trim() ||
+      "https://qrinstantly.vercel.app";
+    const target = new URL(base.endsWith("/") ? base : `${base}/`);
+    const token = process.env.EMAIL_CAMPAIGN_REPORT_TOKEN?.trim();
+    if (token) {
+      target.searchParams.set("token", token);
+    }
     return NextResponse.redirect(target.toString());
   }
 

@@ -1,5 +1,6 @@
 import type { LucideIcon } from 'lucide-react';
 import {
+  BarChart3,
   Building2,
   Calculator,
   Captions,
@@ -36,6 +37,8 @@ export type Project = {
   status: 'live' | 'updated' | 'building';
   lastCommit: string;
   lastCommitTime: string;
+  /** When `reporting`, shown in the Reporting box—not All Platforms. */
+  section?: 'platforms' | 'reporting';
 };
 
 export const projects: Project[] = [
@@ -113,12 +116,29 @@ export const projects: Project[] = [
     ssoUrl: '/api/launch?appId=call-tracker',
     description:
       'Admin live feed of every inbound and QuestMail call—borrower, LO, channel, Shape link, and AI status.',
-    tag: 'Inbound',
+    tag: 'Reporting',
     color: 'blue',
     icon: Headphones,
     status: 'live',
     lastCommit: 'Admin call tracker desk',
     lastCommitTime: 'Today',
+    section: 'reporting',
+  },
+  {
+    id: 'email-campaign-tracker',
+    name: 'Email Campaign Tracker',
+    url: '/api/launch?appId=email-campaign-tracker',
+    ssoUrl: '/api/launch?appId=email-campaign-tracker',
+    subtitle: 'Instantly HELOC daily metrics',
+    description:
+      'Daily Instantly send, reply, and bounce metrics across HELOC campaigns—plus AI recommendations for the week.',
+    tag: 'Reporting',
+    color: 'green',
+    icon: BarChart3,
+    status: 'live',
+    lastCommit: 'HELOC Instantly dashboard',
+    lastCommitTime: 'Today',
+    section: 'reporting',
   },
   {
     id: 'mailer-lo-desk',
