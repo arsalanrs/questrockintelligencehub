@@ -1,12 +1,18 @@
 "use client";
 
-import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { Suspense, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import Image from "next/image";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 
-export default function LoginPage() {
+function LoginForm() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const redirectTo = (() => {
+    const raw = searchParams.get("redirectTo");
+    if (raw && raw.startsWith("/") && !raw.startsWith("//")) return raw;
+    return "/";
+  })();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -26,7 +32,7 @@ export default function LoginPage() {
         setError(signInError.message);
         return;
       }
-      router.replace("/");
+      router.replace(redirectTo);
       router.refresh();
     } catch {
       setError("Network error. Please try again.");
@@ -36,7 +42,7 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[var(--bg)] flex flex-col items-center justify-center px-4 py-12">
+    <div className="flex min-h-screen flex-col items-center justify-center bg-beige px-4 py-12">
       <div className="w-full max-w-md">
         <div className="flex justify-center mb-8">
           <div className="flex items-center justify-center rounded-[10px] bg-white p-2 shadow-[0_1px_3px_rgba(0,0,0,0.12)] ring-1 ring-black/[0.06]">
@@ -74,17 +80,25 @@ export default function LoginPage() {
                 autoComplete="username"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-4 py-2.5 text-[var(--text-dark)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--green-light)]/40"
+                className="w-full rounded-xl border border-[var(--line)] bg-cream px-4 py-2.5 text-sm text-text-dark"
                 required
               />
             </div>
             <div>
-              <label
-                htmlFor="password"
-                className="block text-xs font-medium text-[var(--text-muted)] uppercase tracking-wide mb-1.5"
-              >
-                Password
-              </label>
+              <div className="flex items-center justify-between mb-1.5">
+                <label
+                  htmlFor="password"
+                  className="block text-xs font-medium text-[var(--text-muted)] uppercase tracking-wide"
+                >
+                  Password
+                </label>
+                <a
+                  href="/login/forgot-password"
+                  className="text-xs text-[var(--green)] hover:underline"
+                >
+                  Forgot password?
+                </a>
+              </div>
               <input
                 id="password"
                 name="password"
@@ -92,7 +106,7 @@ export default function LoginPage() {
                 autoComplete="current-password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-4 py-2.5 text-[var(--text-dark)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--green-light)]/40"
+                className="w-full rounded-xl border border-[var(--line)] bg-cream px-4 py-2.5 text-sm text-text-dark"
                 required
               />
             </div>
@@ -112,5 +126,19 @@ export default function LoginPage() {
         </div>
       </div>
     </div>
+  );
+}
+
+export default function LoginPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="flex min-h-screen items-center justify-center bg-beige text-sm text-text-muted">
+          Loading…
+        </div>
+      }
+    >
+      <LoginForm />
+    </Suspense>
   );
 }

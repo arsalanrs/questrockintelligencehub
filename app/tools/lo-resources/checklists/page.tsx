@@ -1,8 +1,9 @@
 import Link from 'next/link';
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
+import { HubPreviewBanner } from '@/components/HubPreviewBanner';
 import { LoChecklist } from '@/components/LoChecklist';
-import { createSupabaseServerClient } from '@/lib/supabase/server';
+import { getHubViewerContext } from '@/lib/hub-viewer-context';
 
 export const metadata = {
   title: 'Checklists — LO Resources',
@@ -10,30 +11,21 @@ export const metadata = {
 };
 
 export default async function LoChecklistsPage() {
-  let userName: string | undefined;
-  let userRole: string | undefined;
-
-  try {
-    const supabase = await createSupabaseServerClient();
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
-    if (user) {
-      const { data: profile } = await supabase
-        .from('users')
-        .select('full_name, role')
-        .eq('id', user.id)
-        .maybeSingle();
-      userName = profile?.full_name ?? user.email?.split('@')[0];
-      userRole = profile?.role ?? undefined;
-    }
-  } catch {
-    /* middleware handles auth */
-  }
+  const ctx = await getHubViewerContext();
 
   return (
     <>
-      <Header liveCount={0} userName={userName} userRole={userRole} />
+      <Header
+        liveCount={0}
+        userName={ctx.viewerName ?? undefined}
+        userRole={ctx.viewerRole ?? undefined}
+        userEmail={ctx.viewerEmail ?? undefined}
+        canPersonaPreview={ctx.canPersonaPreview}
+        previewActive={ctx.previewActive}
+        resolvedPersona={ctx.resolvedPersona}
+        loRoster={ctx.loRoster}
+      />
+      <HubPreviewBanner resolvedPersona={ctx.resolvedPersona} />
       <main className="mx-auto max-w-hub px-6 py-10 sm:px-12">
         <Link
           href="/tools/lo-resources"

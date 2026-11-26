@@ -7,46 +7,36 @@ type HeroProps = {
 
 export function Hero({ projectCount, liveDeployCount }: HeroProps) {
   return (
-    <section
-      id="overview"
-      className="mx-auto grid max-w-hub items-end gap-10 px-6 pb-10 pt-16 sm:px-12 lg:grid-cols-2 lg:gap-16 lg:pb-10 lg:pt-20"
-    >
-      <div>
-        <div className="mb-5 flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.14em] text-green-mid">
-          <span className="inline-block h-px w-5 bg-green-mid" aria-hidden />
-          Central Command
-        </div>
-        <h1 className="mb-6 font-display text-4xl font-medium leading-[1.08] text-green sm:text-5xl lg:text-[56px]">
-          All your <em className="text-blue">tools,</em>
-          <br />
-          one destination.
-        </h1>
-        <p className="mb-10 max-w-[440px] text-base font-light leading-relaxed text-text-muted">
-          The Questrock Intelligence Hub brings platforms, dashboards, and automation together in
-          one simple place—so anyone can find what they need and move work forward.
-        </p>
-        <div className="flex flex-wrap gap-8 border-t border-[var(--border)] pt-8 sm:gap-10">
-          <div className="flex flex-col gap-1">
-            <span className="font-display text-3xl font-bold text-green">{projectCount}</span>
-            <span className="text-[11px] font-normal uppercase tracking-[0.09em] text-text-muted">
-              Active Projects
-            </span>
-          </div>
-          <div className="flex flex-col gap-1">
-            <span className="font-display text-3xl font-bold text-green">{liveDeployCount}</span>
-            <span className="text-[11px] font-normal uppercase tracking-[0.09em] text-text-muted">
-              Live Deploys
-            </span>
-          </div>
-          <div className="flex flex-col gap-1">
-            <span className="font-display text-3xl font-bold text-green">∞</span>
-            <span className="text-[11px] font-normal uppercase tracking-[0.09em] text-text-muted">
-              Possibilities
-            </span>
+    <section id="overview" className="mx-auto max-w-hub px-6 pb-6 pt-8 sm:px-12 sm:pt-10">
+      <div className="grid items-center gap-8 rounded-[22px] bg-green px-6 py-8 text-white sm:px-8 sm:py-9 lg:grid-cols-[1.3fr_1fr] lg:gap-8">
+        <div>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#d1dfd4]">Central command</p>
+          <h1 className="font-display mt-3 text-[clamp(2rem,4vw,3rem)] font-medium leading-[1.12] tracking-tight text-white">
+            All your tools,
+            <br />
+            one destination.
+          </h1>
+          <p className="mt-3 max-w-[580px] text-[15px] font-light leading-relaxed text-[#d1dfd4]">
+            The Questrock Intelligence Hub brings platforms, dashboards, and automation together in
+            one simple place—so anyone can find what they need and move work forward.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-6 border-t border-white/20 pt-5 sm:gap-8">
+            <div>
+              <strong className="block font-display text-[32px] font-medium leading-none">{projectCount}</strong>
+              <span className="mt-1.5 block text-[11px] uppercase tracking-[0.07em] text-[#d5e2d8]">Projects</span>
+            </div>
+            <div>
+              <strong className="block font-display text-[32px] font-medium leading-none">{liveDeployCount}</strong>
+              <span className="mt-1.5 block text-[11px] uppercase tracking-[0.07em] text-[#d5e2d8]">Live</span>
+            </div>
+            <div>
+              <strong className="block font-display text-[32px] font-medium leading-none">∞</strong>
+              <span className="mt-1.5 block text-[11px] uppercase tracking-[0.07em] text-[#d5e2d8]">Possibilities</span>
+            </div>
           </div>
         </div>
+        <HubSidebarPanel />
       </div>
-      <HubSidebarPanel />
     </section>
   );
 }

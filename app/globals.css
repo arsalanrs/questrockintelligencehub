@@ -20,6 +20,8 @@
   --text-muted: #6b6b6b;
   --border: rgba(26, 60, 46, 0.1);
   --border-card: rgba(0, 0, 0, 0.07);
+  --line: #d9ddd3;
+  --gold: #b88a44;
 }
 
 *,
@@ -34,6 +36,16 @@
     background: var(--beige);
     color: var(--text-dark);
     font-family: var(--font-dm-sans), system-ui, sans-serif;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  summary:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
   }
 }
 
@@ -76,4 +88,24 @@
 
 .nav-pulse {
   animation: pulse 2s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hub-card,
+  .hub-card:nth-child(n),
+  .nav-pulse {
+    animation: none !important;
+  }
+}
+
+@media print {
+  header,
+  footer {
+    display: none !important;
+  }
+}
+
+.investor-profile::backdrop {
+  background: rgba(23, 58, 44, 0.4);
+  backdrop-filter: blur(2px);
 }

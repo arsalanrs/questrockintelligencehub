@@ -1,17 +1,11 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Printer } from 'lucide-react';
 import {
-  AGENCY_INCOME_TYPES,
-  BANK_STATEMENT_MONTHS,
   LOAN_PROGRAMS,
   LOAN_PURPOSES,
   checklistItems,
-  showBankStatementMonthsFilter,
-  showIncomeTypeFilter,
-  type AgencyIncomeType,
-  type BankStatementMonths,
   type ChecklistAudience,
   type LoanProgram,
   type LoanPurpose,
@@ -20,30 +14,13 @@ import {
 export function LoanSubmissionChecklist({ audience }: { audience: ChecklistAudience }) {
   const [program, setProgram] = useState<LoanProgram>('Conventional');
   const [purpose, setPurpose] = useState<LoanPurpose>('Purchase');
-  const [incomeType, setIncomeType] = useState<AgencyIncomeType>('W-2 / Salary / Hourly');
-  const [bankMonths, setBankMonths] = useState<BankStatementMonths>('12 months');
   const [checked, setChecked] = useState<Record<string, boolean>>({});
 
-  const incomeVisible = showIncomeTypeFilter(program);
-  const bankVisible = showBankStatementMonthsFilter(program);
-
-  useEffect(() => {
-    if (!incomeVisible && incomeType) {
-      setIncomeType('W-2 / Salary / Hourly');
-    }
-  }, [incomeVisible, incomeType]);
-
   const items = useMemo(
-    () =>
-      checklistItems(program, purpose, audience, {
-        incomeType: incomeVisible ? incomeType : undefined,
-        bankStatementMonths: bankVisible ? bankMonths : undefined,
-      }),
-    [program, purpose, audience, incomeType, bankMonths, incomeVisible, bankVisible],
+    () => checklistItems(program, purpose, audience),
+    [program, purpose, audience],
   );
-
-  const filterKey = incomeVisible ? incomeType : bankVisible ? bankMonths : '';
-  const key = `${audience}:${program}:${purpose}:${filterKey}`;
+  const key = `${audience}:${program}:${purpose}`;
   const forLo = audience === 'lo';
 
   function toggle(item: string) {
@@ -57,14 +34,10 @@ export function LoanSubmissionChecklist({ audience }: { audience: ChecklistAudie
 
   return (
     <div className="space-y-5">
-      <p className="print:hidden text-sm text-text-muted">
-        Your checklist changes automatically as you make selections.
-      </p>
-
       <div className="print:hidden grid gap-3 sm:grid-cols-2">
         <label className="block">
           <span className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.12em] text-green-mid">
-            Loan program
+            Loan Program
           </span>
           <select
             value={program}
@@ -80,7 +53,7 @@ export function LoanSubmissionChecklist({ audience }: { audience: ChecklistAudie
         </label>
         <label className="block">
           <span className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.12em] text-green-mid">
-            Loan purpose
+            Loan Purpose
           </span>
           <select
             value={purpose}
@@ -94,42 +67,6 @@ export function LoanSubmissionChecklist({ audience }: { audience: ChecklistAudie
             ))}
           </select>
         </label>
-        {incomeVisible ? (
-          <label className="block sm:col-span-2">
-            <span className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.12em] text-green-mid">
-              Income / qualification type
-            </span>
-            <select
-              value={incomeType}
-              onChange={(event) => setIncomeType(event.target.value as AgencyIncomeType)}
-              className="min-h-12 w-full rounded-[14px] border border-[var(--border-card)] bg-white px-3 text-sm text-green"
-            >
-              {AGENCY_INCOME_TYPES.map((option) => (
-                <option key={option} value={option}>
-                  {option}
-                </option>
-              ))}
-            </select>
-          </label>
-        ) : null}
-        {bankVisible ? (
-          <label className="block sm:col-span-2">
-            <span className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.12em] text-green-mid">
-              Bank statement lookback
-            </span>
-            <select
-              value={bankMonths}
-              onChange={(event) => setBankMonths(event.target.value as BankStatementMonths)}
-              className="min-h-12 w-full rounded-[14px] border border-[var(--border-card)] bg-white px-3 text-sm text-green"
-            >
-              {BANK_STATEMENT_MONTHS.map((option) => (
-                <option key={option} value={option}>
-                  {option}
-                </option>
-              ))}
-            </select>
-          </label>
-        ) : null}
       </div>
 
       <div className="print:hidden flex flex-wrap gap-3">
@@ -160,28 +97,26 @@ export function LoanSubmissionChecklist({ audience }: { audience: ChecklistAudie
           </p>
           <h2 className="font-display mt-2 text-2xl text-green">
             {program} · {purpose}
-            {incomeVisible ? ` · ${incomeType}` : null}
-            {bankVisible ? ` · ${bankMonths}` : null}
           </h2>
           <p className="mt-1 text-sm text-text-muted">
             {forLo
-              ? 'Documents the loan officer collects from the borrower. Title, appraisal, and credit stay on the processing list.'
-              : 'Full document set for the file, including title, appraisal, and credit.'}
+              ? 'Shorter list for sales. Processing keeps the full file list.'
+              : 'Full document set for the file. Check items as you collect them.'}
           </p>
         </div>
-        <ul className="m-0 list-none space-y-2 p-0">
+        <ul className="m-0 list-none space-y-0 p-0 text-left">
           {items.map((item) => {
             const id = `${key}:${item}`;
             return (
-              <li key={id}>
-                <label className="flex cursor-pointer items-start gap-3 rounded-[12px] px-2 py-2 hover:bg-cream">
+              <li key={id} className="text-left">
+                <label className="flex cursor-pointer items-start gap-3 rounded-[12px] px-2 py-0.5 hover:bg-cream">
                   <input
                     type="checkbox"
                     checked={Boolean(checked[id])}
                     onChange={() => toggle(item)}
-                    className="mt-1 h-4 w-4 accent-[var(--green)]"
+                    className="mt-0.5 h-4 w-4 accent-[var(--green)]"
                   />
-                  <span className={`text-sm leading-6 ${checked[id] ? 'text-text-muted line-through' : 'text-green'}`}>
+                  <span className={`text-left text-sm leading-tight ${checked[id] ? 'text-text-muted line-through' : 'text-green'}`}>
                     {item}
                   </span>
                 </label>

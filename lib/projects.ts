@@ -30,6 +30,8 @@ export type Project = {
   /** When set, card shows action buttons instead of a single launch link. */
   actions?: ProjectAction[];
   description: string;
+  subtitle?: string;
+  ctaLabel?: string;
   tag: string;
   color: 'green' | 'blue';
   /** One icon, or two (e.g. transcript → fields). */

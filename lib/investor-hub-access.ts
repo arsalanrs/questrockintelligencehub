@@ -1,8 +1,8 @@
 import { isExecutiveAdmin } from './executive-access';
 
-const OPS_ROLES = new Set(['executive', 'admin', 'manager', 'loan_officer']);
+const OPS_ROLES = new Set(['executive', 'admin', 'manager', 'loan_officer', 'processor']);
 
-/** Same leadership set as Investor Hub view-all — can always open Ops. */
+/** Processors + leadership — can open Investor Hub ops and view all applicants. */
 const INVESTOR_HUB_OPS_EMAILS = new Set([
   'arashid@questrock.com',
   'nikksmith@questrock.com',
@@ -11,6 +11,12 @@ const INVESTOR_HUB_OPS_EMAILS = new Set([
   'bmedley@questrock.com',
   'rayconway@questrock.com',
   'rconway@questrock.com',
+  'krockey@questrock.com',
+  'sam@questrock.com',
+  'gbethea@questrock.com',
+  'gregory.bethea@questrock.com',
+  'gregorybethea@questrock.com',
+  'gbetheajr@questrock.com',
 ]);
 
 export function canAccessInvestorHubOps(
@@ -23,7 +29,7 @@ export function canAccessInvestorHubOps(
 }
 
 /** Email → LO apply slug for personal referral links on the Hub card. */
-const LO_APPLY_SLUG_BY_EMAIL: Record<string, string> = {
+export const LO_APPLY_SLUG_BY_EMAIL: Record<string, string> = {
   'tchisholm@questrock.com': 'tashawna-chisholm',
   'tjohnson@questrock.com': 'tyler-johnson',
   'bastianjohnston@questrock.com': 'bastian-johnston',
@@ -33,6 +39,7 @@ const LO_APPLY_SLUG_BY_EMAIL: Record<string, string> = {
   'gbethea@questrock.com': 'gregory-bethea-jr',
   'zdavis@questrock.com': 'zachary-davis',
   'jfriday@questrock.com': 'jason-friday',
+  'vromano@questrock.com': 'vanessa-romano',
 };
 
 export function investorHubApplyUrlForEmail(email: string | undefined | null): string {
@@ -40,4 +47,24 @@ export function investorHubApplyUrlForEmail(email: string | undefined | null): s
   if (!email) return base;
   const slug = LO_APPLY_SLUG_BY_EMAIL[email.trim().toLowerCase()];
   return slug ? `${base}?lo=${slug}` : base;
+}
+
+export type InvestorHubLoRosterEntry = {
+  email: string;
+  slug: string;
+  fullName: string;
+};
+
+/** LOs with personal Investor Hub apply slugs — used for preview-as-LO and apply links. */
+export function getInvestorHubLoRoster(): InvestorHubLoRosterEntry[] {
+  return Object.entries(LO_APPLY_SLUG_BY_EMAIL)
+    .map(([email, slug]) => ({
+      email,
+      slug,
+      fullName: slug
+        .split('-')
+        .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+        .join(' '),
+    }))
+    .sort((a, b) => a.fullName.localeCompare(b.fullName));
 }

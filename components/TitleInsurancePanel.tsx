@@ -57,24 +57,49 @@ export function TitleInsurancePanel() {
       ) : null}
 
       <div className="grid gap-4 md:grid-cols-2">
-        <ClauseCard title={lender.lossPayeeLabel} lines={lender.lossPayee} />
+        <ClauseCard
+          title={lender.lossPayeeLabel}
+          lines={lender.lossPayee}
+          document={lender.lossPayeeDoc}
+        />
         <ClauseCard title={lender.titleLabel} lines={lender.title} />
       </div>
     </div>
   );
 }
 
-function ClauseCard({ title, lines }: { title: string; lines: string[] }) {
+function ClauseCard({
+  title,
+  lines,
+  document,
+}: {
+  title: string;
+  lines: string[];
+  document?: { href: string; label: string };
+}) {
   return (
-    <article className="rounded-[20px] bg-[#d7e8f6] px-8 py-12 text-center text-[#5b7fa6]">
-      <h3 className="text-lg font-medium leading-snug sm:text-xl">{title}</h3>
-      <div className="mt-6 space-y-1 text-base leading-7 sm:text-lg">
-        {lines.map((line) => (
-          <p key={line} className="m-0">
+    <article
+      className="rounded-[20px] bg-[#d7e8f6] px-6 py-6 text-left text-[#5b7fa6]"
+      style={{ textAlign: 'left' }}
+    >
+      <h3 className="m-0 text-left text-base font-medium leading-tight sm:text-lg">{title}</h3>
+      <div
+        className="mt-3 text-left text-sm leading-tight sm:text-base"
+        style={{ textAlign: 'left', lineHeight: 1.2 }}
+      >
+        {lines.map((line, index) => (
+          <div key={`${index}-${line}`} style={{ margin: 0, padding: 0, lineHeight: 1.2 }}>
             {line}
-          </p>
+          </div>
         ))}
       </div>
+      {document ? (
+        <p className="mt-3 mb-0 text-left text-sm leading-tight">
+          <a href={document.href} className="font-semibold text-[#3d658c] underline" target="_blank" rel="noreferrer">
+            {document.label}
+          </a>
+        </p>
+      ) : null}
     </article>
   );
 }

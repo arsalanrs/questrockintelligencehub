@@ -11,11 +11,18 @@ export type ActivityEntry = {
 /** Five most recent activity lines (QR Disposition excluded). */
 export const recentActivity: ActivityEntry[] = [
   {
-    id: 'shapephonezap',
+    id: 'call-tracker',
+    dot: 'blue',
+    title: 'Call Tracker',
+    commit: ' — admin live feed of inbound and QuestMail calls',
+    time: 'Today · main',
+  },
+  {
+    id: 'mailer-lo-desk',
     dot: 'green',
-    title: 'ShapePhoneZap',
-    commit: ' — build into public/ and set outputDirectory',
-    time: '4 minutes ago · main',
+    title: 'QuestMail LO Desk',
+    commit: ' — Central Hub SSO via hub-sso',
+    time: 'Today · main',
   },
   {
     id: 'creditrepair',
@@ -25,13 +32,6 @@ export const recentActivity: ActivityEntry[] = [
     time: '3 days ago · main',
   },
   {
-    id: 'qrscoreboard',
-    dot: 'blue',
-    title: 'QR Scoreboard',
-    commit: ' — team roster updates for scoreboard',
-    time: 'Apr 8 · main',
-  },
-  {
     id: 'qr-income-bot',
     dot: 'green',
     title: 'QR Income Bot',
@@ -39,10 +39,10 @@ export const recentActivity: ActivityEntry[] = [
     time: 'Apr 5 · main',
   },
   {
-    id: 'qrdashboard',
-    dot: 'blue',
-    title: 'QR Dashboard',
-    commit: ' — multi-user sync, migrations, and tooltips',
-    time: 'Mar 29 · main',
+    id: 'verificationbot',
+    dot: 'green',
+    title: 'Verification Bot',
+    commit: ' — GPT-4o guideline verification engine',
+    time: 'Today · main',
   },
 ];

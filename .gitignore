@@ -31,6 +31,9 @@ yarn-error.log*
 # vercel
 .vercel
 
+# University lesson files (too large for git)
+/public/university-media/*.mp4
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

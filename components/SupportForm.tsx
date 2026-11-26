@@ -8,26 +8,20 @@ export function SupportForm() {
   const [state, setState] = useState<FormState>('idle');
   const [error, setError] = useState('');
 
+  const [requestType, setRequestType] = useState('it_support');
+  const isRebrand = requestType === 'document_rebrand';
+
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setState('submitting');
     setError('');
 
     const fd = new FormData(e.currentTarget);
-    const payload = {
-      name: String(fd.get('name') ?? ''),
-      email: String(fd.get('email') ?? ''),
-      department: String(fd.get('department') ?? ''),
-      priority: String(fd.get('priority') ?? 'normal'),
-      subject: String(fd.get('subject') ?? ''),
-      description: String(fd.get('description') ?? ''),
-    };
 
     try {
       const res = await fetch('/api/support', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
+        body: fd,
       });
       const data = (await res.json()) as { error?: string };
       if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
@@ -85,6 +79,22 @@ export function SupportForm() {
         </label>
       </div>
 
+      <label className="block">
+        <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-text-muted">
+          Request type *
+        </span>
+        <select
+          name="requestType"
+          required
+          value={requestType}
+          onChange={(e) => setRequestType(e.target.value)}
+          className="w-full rounded-lg border border-[var(--border-card)] bg-white px-3 py-2.5 text-sm outline-none ring-green-mid/30 focus:ring-2"
+        >
+          <option value="it_support">IT support</option>
+          <option value="document_rebrand">Rebrand / rewrite a document</option>
+        </select>
+      </label>
+
       <div className="grid gap-5 sm:grid-cols-2">
         <label className="block">
           <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-text-muted">
@@ -127,23 +137,49 @@ export function SupportForm() {
         <input
           name="subject"
           required
-          placeholder="Brief summary — e.g. Shape login issue, Hub SSO error"
+          placeholder={
+            isRebrand
+              ? 'e.g. Replace buyer with investor on Spec Home agreement'
+              : 'Brief summary — e.g. Shape login issue, Hub SSO error'
+          }
           className="w-full rounded-lg border border-[var(--border-card)] bg-white px-3 py-2.5 text-sm outline-none ring-green-mid/30 focus:ring-2"
         />
       </label>
 
       <label className="block">
         <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-text-muted">
-          Description *
+          {isRebrand ? 'What needs to change *' : 'Description *'}
         </span>
         <textarea
           name="description"
           required
           rows={6}
-          placeholder="What happened? What did you expect? Steps to reproduce, screenshots, lead ID, or error messages help us resolve faster."
+          placeholder={
+            isRebrand
+              ? 'List every change. Example: replace buyer with investor; add a second investor signature line; retitle to Spec Home Construction Agreement. Say if logos should be swapped to QuestRock.'
+              : 'What happened? What did you expect? Steps to reproduce, screenshots, lead ID, or error messages help us resolve faster.'
+          }
           className="w-full resize-y rounded-lg border border-[var(--border-card)] bg-white px-3 py-2.5 text-sm outline-none ring-green-mid/30 focus:ring-2"
         />
       </label>
+
+      {isRebrand ? (
+        <label className="block">
+          <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-text-muted">
+            Document to rebrand *
+          </span>
+          <input
+            name="document"
+            type="file"
+            required
+            accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+            className="w-full rounded-lg border border-[var(--border-card)] bg-white px-3 py-2.5 text-sm file:mr-3 file:rounded-md file:border-0 file:bg-green file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white"
+          />
+          <span className="mt-1.5 block text-xs text-text-muted">
+            PDF or Word, up to 10 MB. Upload the original — not a screenshot. The file is stored securely and a download link is emailed to IT and Concierge.
+          </span>
+        </label>
+      ) : null}
 
       {state === 'error' && error ? (
         <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-800" role="alert">
@@ -156,7 +192,7 @@ export function SupportForm() {
         disabled={state === 'submitting'}
         className="rounded-lg bg-green px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-green-mid disabled:opacity-60"
       >
-        {state === 'submitting' ? 'Sending…' : 'Submit IT ticket'}
+        {state === 'submitting' ? 'Sending…' : isRebrand ? 'Submit document request' : 'Submit IT ticket'}
       </button>
     </form>
   );

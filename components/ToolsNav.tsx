@@ -117,7 +117,7 @@ export function ToolsNav({ showQuestRockAI = false }: { showQuestRockAI?: boolea
     >
       <button
         type="button"
-        className="relative z-[60] inline-flex min-h-11 items-center whitespace-nowrap text-xs font-normal text-white/55 transition-colors hover:text-white sm:text-sm"
+        className="relative z-[60] inline-flex min-h-11 items-center whitespace-nowrap text-xs font-normal text-[#e0e9e2] transition-colors hover:text-white sm:text-sm"
         aria-haspopup="menu"
         aria-expanded={open}
         aria-controls={menuId}

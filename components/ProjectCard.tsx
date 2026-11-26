@@ -50,7 +50,9 @@ function ProjectIcons({ icons, color }: { icons: LucideIcon | [LucideIcon, Lucid
 }
 
 function CardBody({ project }: { project: Project }) {
+  const internal = project.url.startsWith('/');
   const host = (() => {
+    if (internal) return 'Intelligence Hub';
     try {
       return new URL(project.url).hostname;
     } catch {
@@ -78,7 +80,7 @@ function CardBody({ project }: { project: Project }) {
       <h2 className="mb-1 font-display text-[21px] font-medium leading-tight text-text-dark">
         {project.name}
       </h2>
-      <p className="mb-4 text-xs font-light text-text-muted">{host}</p>
+      <p className="mb-4 text-xs font-light text-text-muted">{project.subtitle ?? host}</p>
       <p className="mb-6 flex-1 text-[13.5px] font-light leading-relaxed text-text-muted">
         {project.description}
       </p>
@@ -108,7 +110,7 @@ function CardBody({ project }: { project: Project }) {
           </div>
         ) : (
           <span className="flex items-center gap-1 text-sm font-medium text-green-mid transition-[gap] duration-200 group-hover:gap-2">
-            Launch
+            {project.ctaLabel ?? (project.url.startsWith('/') ? 'Open' : 'Launch')}
             <ArrowUpRight className="h-4 w-4" strokeWidth={2} aria-hidden />
           </span>
         )}
@@ -120,7 +122,7 @@ function CardBody({ project }: { project: Project }) {
 export function ProjectCard({ project }: ProjectCardProps) {
   if (project.actions?.length) {
     return (
-      <div className="hub-card relative flex flex-col overflow-hidden rounded-[18px] border border-[var(--border-card)] bg-[var(--white)] p-7 text-inherit transition-[transform,box-shadow,border-color] duration-[220ms] ease-out hover:-translate-y-1 hover:border-[rgba(26,60,46,0.18)] hover:shadow-[0_16px_48px_rgba(26,60,46,0.10)]">
+      <div className="hub-card relative flex min-h-[240px] flex-col overflow-hidden rounded-[18px] border border-[var(--line)] bg-white p-6 text-inherit transition-[transform,box-shadow,border-color] duration-150 hover:-translate-y-0.5 hover:border-green-mid hover:shadow-[0_8px_25px_rgba(26,60,46,0.07)]">
         <span
           className={`pointer-events-none absolute inset-x-0 top-0 h-[3px] rounded-t-[18px] ${accentBar[project.color]}`}
           aria-hidden
@@ -131,13 +133,14 @@ export function ProjectCard({ project }: ProjectCardProps) {
   }
 
   const href = project.ssoUrl ?? project.url;
+  const internal = href.startsWith('/');
 
   return (
     <a
       href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="hub-card group relative flex flex-col overflow-hidden rounded-[18px] border border-[var(--border-card)] bg-[var(--white)] p-7 text-inherit no-underline transition-[transform,box-shadow,border-color] duration-[220ms] ease-out hover:-translate-y-1 hover:border-[rgba(26,60,46,0.18)] hover:shadow-[0_16px_48px_rgba(26,60,46,0.10)]"
+      target={internal ? undefined : '_blank'}
+      rel={internal ? undefined : 'noopener noreferrer'}
+      className="hub-card group relative flex min-h-[240px] flex-col overflow-hidden rounded-[18px] border border-[var(--line)] bg-white p-6 text-inherit no-underline transition-[transform,box-shadow,border-color] duration-150 hover:-translate-y-0.5 hover:border-green-mid hover:shadow-[0_8px_25px_rgba(26,60,46,0.07)]"
     >
       <span
         className={`pointer-events-none absolute inset-x-0 top-0 h-[3px] rounded-t-[18px] ${accentBar[project.color]}`}

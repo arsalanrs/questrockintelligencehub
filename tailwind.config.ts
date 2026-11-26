@@ -27,6 +27,8 @@ const config: Config = {
         'blue-pale': 'var(--blue-pale)',
         'text-dark': 'var(--text-dark)',
         'text-muted': 'var(--text-muted)',
+        gold: 'var(--gold)',
+        line: 'var(--line)',
       },
       maxWidth: {
         hub: '1200px',

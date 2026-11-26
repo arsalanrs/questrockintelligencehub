@@ -10,6 +10,8 @@ export type TitleInsuranceLender = {
   fhaLenderId?: string;
   vaLenderId?: string;
   clauseNote?: string;
+  /** Shown under hazard / flood loss payee (e.g. investor HOI requirements PDF). */
+  lossPayeeDoc?: { href: string; label: string };
 };
 
 export const TITLE_INSURANCE_LENDERS: TitleInsuranceLender[] = [
@@ -144,11 +146,27 @@ export const TITLE_INSURANCE_LENDERS: TitleInsuranceLender[] = [
   },
   {
     id: 'nqm-funding',
-    name: 'NQM Funding',
-    lossPayeeLabel: 'Hazard / Flood loss payee',
-    lossPayee: ['Confirm with NQM Funding NonQM / DSCR underwriting guide.'],
-    titleLabel: 'Title mortgagee clause',
-    title: ['Confirm with NQM Funding underwriting guide.'],
+    name: 'NQM Funding - Non-Delegated',
+    lossPayeeLabel: 'Hazard Insurance Mortgagee / Loss Payee',
+    lossPayee: [
+      'QuestRock, LLC',
+      'ISAOA/ATIMA',
+      '695 Mansell Road, Suite 250',
+      'Roswell, GA 30076',
+    ],
+    titleLabel: 'Title / CPL Mortgagee Clause',
+    title: [
+      'QuestRock, LLC',
+      'ISAOA/ATIMA',
+      '695 Mansell Road, Suite 250',
+      'Roswell, GA 30076',
+    ],
+    clauseNote:
+      'Non-delegated: QuestRock is the lender of record. Use QuestRock mortgagee / HOI clauses, not NQM Funding’s. Brokered or wholesale would use the investor’s clauses.',
+    lossPayeeDoc: {
+      href: '/processing/NQM-Funding-NonQM-Insurance-Requirements.pdf',
+      label: 'NQM Funding NonQM insurance requirements (PDF)',
+    },
   },
   {
     id: 'aven',
